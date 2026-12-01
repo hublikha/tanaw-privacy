@@ -1,168 +1,81 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Tanaw | Hublikha</title>
-<meta name="description" content="Privacy policy for the Tanaw website intelligence browser extension by Hublikha.">
-<meta name="robots" content="index, follow">
-<style>
-  :root { color-scheme: light dark; --bg:#fff; --fg:#18181b; --muted:#52525b; --line:#e4e4e7; --accent:#2563eb; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0a0a0b; --fg:#e4e4e7; --muted:#a1a1aa; --line:#27272a; --accent:#60a5fa; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 48px 20px 80px; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 720px; margin: 0 auto; }
-  h1 { font-size: 30px; letter-spacing: -0.025em; margin: 0 0 6px; }
-  h2 { font-size: 18px; letter-spacing: -0.01em; margin: 36px 0 10px; }
-  .meta { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
-  p, li { color: var(--fg); }
-  ul { padding-left: 22px; }
-  li { margin-bottom: 6px; }
-  a { color: var(--accent); }
-  .callout {
-    border: 1px solid var(--line); border-left: 3px solid var(--accent);
-    border-radius: 8px; padding: 14px 16px; margin: 18px 0; font-size: 15px;
-  }
-  .callout strong { display: block; margin-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 14px 0; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; }
-  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13.5px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Tanaw GENESIS — Privacy Policy &amp; Public Endpoints Disclosure</title>
+  <link rel="stylesheet" href="genesis.css">
+  <style>
+    .doc-shell { max-width: 860px; margin: 28px auto 48px; padding: 0 20px; }
+    .doc-card { background: var(--g-sheet); border: 1px solid var(--g-border); border-radius: var(--g-radius-lg); padding: 28px 30px; box-shadow: var(--g-shadow); }
+    .doc-card h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    .doc-card h2 { margin: 24px 0 8px; font-size: 16px; border-top: 1px solid var(--g-border); padding-top: 16px; }
+    .doc-card p, .doc-card li { font-size: 13.5px; color: var(--g-ink-2); line-height: 1.65; }
+    .doc-card ul { padding-left: 20px; margin: 8px 0; }
+    .doc-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+    .doc-table th, .doc-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--g-border); vertical-align: top; }
+    .doc-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--g-ink-3); background: var(--g-subtle); }
+  </style>
 </head>
 <body>
-<main>
+  <main class="doc-shell">
+    <article class="doc-card">
+      <p class="g-eyebrow">HUB LIKHA · PRIVACY &amp; SECURITY DISCLOSURE · v1.1.0</p>
+      <h1>Tanaw GENESIS Privacy Policy</h1>
+      <p>
+        <strong>Tanaw GENESIS</strong> is a local-first website intelligence platform built by <strong>HUB Likha</strong> across three unified surfaces: the Chrome/Edge MV3 Browser Extension, the Web Studio, and the Developer CLI.
+        Tanaw operates with <strong>zero Tanaw-owned backend servers</strong>, <strong>zero telemetry or analytics</strong>, <strong>zero user accounts</strong>, and <strong>zero tracking cookies</strong>.
+      </p>
 
-  <h1>Privacy Policy — Tanaw</h1>
-  <p class="meta">Last updated: 13 September 2026 · Tanaw is a browser extension published by Hublikha.</p>
+      <h2>1. What Data Stays Local (and What Is Never Collected)</h2>
+      <ul>
+        <li><strong>Page Inspection Is Local Only:</strong> When you inspect a tab in the Extension, the tab URL, sampled DOM metadata, computed contrast samples, read-only framework globals, performance timing, and optional on-click SSR HTML are processed strictly inside your browser. Page HTML and session content are never uploaded to HUB Likha.</li>
+        <li><strong>Restricted Header &amp; Cookie-Value Stripping:</strong> During passive main-frame navigation or explicit <em>Reload w/ headers</em>, Tanaw extracts only <code>Set-Cookie</code> cookie <em>names</em> (e.g., <code>PHPSESSID</code>, <code>laravel_session</code>, <code>XSRF-TOKEN</code>) for technology identification and immediately discards all restricted headers (<code>Cookie</code>, <code>Set-Cookie</code>, <code>Authorization</code>, <code>Proxy-Authorization</code>, <code>X-Api-Key</code>, <code>X-Auth-Token</code>) and cookie values in memory before storage or export.</li>
+        <li><strong>Sensitive Query &amp; Secret Redaction:</strong> Embedded credentials, URL fragments, sensitive query parameters (including OAuth/session codes, tokens, API keys, and cloud presigned signatures on target, canonical, redirect, and mixed-content URLs), emails, JWTs, and private keys are scrubbed before saving dossiers locally or exporting Briefs.</li>
+        <li><strong>Dual-Mode Export Controls:</strong> <em>Redacted Audit Brief</em> exports (default, <code>tanaw-genesis-brief-v1</code>) scrub sensitive query tokens, secrets, auth headers, and emails while preserving the target hostname/URL structure, diagnostics, infrastructure metadata, and synthesized patches for engineering handoff. <em>Anonymous Privacy Summary</em> exports (<code>tanaw-privacy-summary-v2</code>) strictly withhold site identity (hostname, URLs, IPs), timestamps, findings, and raw evidence — emitting only aggregate pillar scores, coverage ratios, and severity counts.</li>
+      </ul>
 
-  <div class="callout">
-    <strong>The short version</strong>
-    Tanaw handles website content and related request/response metadata locally to provide
-    the analysis you initiate. Hublikha does not collect that data. There are no analytics,
-    no tracking, and no accounts.
-    A remote-domain check you explicitly start contacts the domain you entered, and optional
-    public lookups send only the domain name or IP address needed for that lookup to the named
-    provider.
-  </div>
+      <h2>2. Direct Public-Record Network Endpoints (Opt-In / Explicit Domain Lookup)</h2>
+      <p>
+        Browsers cannot resolve DNS, RDAP registration, ASN network ownership, or Certificate Transparency records locally. When you explicitly click <strong>Check DNS / ASN</strong>, run a public domain lookup in Web Studio, or invoke <code>tanaw inspect</code> without <code>--no-public</code>, your browser or CLI contacts the following third-party public registries directly with <code>credentials: 'omit'</code> and <code>referrerPolicy: 'no-referrer'</code>. Private/localhost targets are blocked by default from ever reaching these providers.
+      </p>
+      <table class="doc-table">
+        <thead>
+          <tr><th>Provider</th><th>Host</th><th>Exact Data Sent</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cloudflare DNS (1.1.1.1 DoH)</td><td><code>cloudflare-dns.com</code></td><td>Public domain name or reverse IP (<code>in-addr.arpa</code>)</td></tr>
+          <tr><td>Google Public DNS (Fallback)</td><td><code>dns.google</code></td><td>Public domain name (only if Cloudflare DoH fails)</td></tr>
+          <tr><td>IANA RDAP Bootstrap and domain registration</td><td><code>data.iana.org</code>, authoritative TLD registry or <code>rdap.org</code></td><td>IANA receives a fixed bootstrap request. The selected registry receives the registrable domain. Tanaw rejects redirects, so some registrations may be unavailable.</td></tr>
+          <tr><td>RIPEstat Network Info</td><td><code>stat.ripe.net</code></td><td>Resolved public IPv4/IPv6 address</td></tr>
+          <tr><td>ipinfo.io</td><td><code>ipinfo.io</code></td><td>Resolved public IPv4/IPv6 address (ASN/network fallback)</td></tr>
+          <tr><td>SSLMate CertSpotter</td><td><code>api.certspotter.com</code></td><td>Public registrable apex domain (CT issuance lookup)</td></tr>
+        </tbody>
+      </table>
 
-  <h2>What Tanaw does</h2>
-  <p>
-    Tanaw analyzes websites you choose to inspect and shows you their technical details:
-    hosting provider, IP address, DNS records, SSL certificate status, and the technologies
-    the site is built with — plus security header, SEO, accessibility and performance checks.
-  </p>
+      <p>Entering an IP starts a network-record lookup. Special-use addresses stay on this device. For other addresses, IANA receives a fixed bootstrap query. The selected regional registry receives only the IP: <code>rdap.arin.net</code>, <code>rdap.apnic.net</code>, <code>rdap.db.ripe.net</code>, <code>rdap.afrinic.net</code> or <code>rdap.lacnic.net</code>. Tanaw rejects redirects on these requests. It keeps selected network fields and discards contact records.</p>
+      <p>Cloudflare DNS or its Google fallback receives reverse DNS and Team Cymru origin TXT queries. The queries encode the address in <code>in-addr.arpa</code>, <code>ip6.arpa</code>, <code>origin.asn.cymru.com</code> or <code>origin6.asn.cymru.com</code>. The resolver and authoritative service can see the query. Each provider applies its own retention policy. Bare IP lookups omit city geolocation, RIPEstat and IPinfo. Redacted briefs include network evidence. Anonymous summaries contain only aggregate counts and scores.</p>
+      <h2>3. Browser Extension Permissions (Least Privilege)</h2>
+      <ul>
+        <li><code>storage</code>: Stores your theme preference and up to 30 explicitly saved sanitized dossiers locally in <code>chrome.storage.local</code>, plus temporary per-tab session observations (URL, sanitized main-frame headers, cookie names, and sampled/SSR inspection state) in volatile <code>chrome.storage.session</code> evicted immediately when tabs close.</li>
+        <li><code>scripting</code>: Runs the read-only DOM/vitals collector, read-only MAIN-world framework probe, on-page element highlighter, and explicit, reversible WCAG AA live contrast preview strictly when you initiate those actions on an authorized tab. Optional <em>SSR X-Ray</em> fetches the active tab's initial unhydrated HTML once with <code>credentials: 'omit'</code> and same-origin enforcement strictly on click.</li>
+        <li><code>webRequest</code>: Observes sanitized main-frame response headers (with <code>extraHeaders</code> strictly to read <code>Set-Cookie</code> cookie <em>names</em> while discarding all restricted headers and cookie values immediately in memory) on active <code>http://</code>/<code>https://</code> main-frame navigation and explicit <em>Reload w/ headers</em> in volatile per-tab session storage.</li>
+        <li><code>sidePanel</code>: Lets you optionally dock the Tanaw Intelligence Studio in the browser Side Panel alongside the inspected page.</li>
+        <li><strong>No <code>tabs</code> Permission:</strong> Tanaw intentionally omits the broad <code>tabs</code> permission and uses <code>http://*/*</code> / <code>https://*/*</code> host scope strictly for user-initiated inspection and remote public-domain analysis.</li>
+      </ul>
 
-  <h2>What Hublikha collects</h2>
-  <p>
-    <strong>Nothing from your analysis.</strong> Hublikha operates no analytics, no telemetry,
-    and no user accounts for this extension. Tanaw handles the selected page and related
-    request/response metadata locally to provide the report, but Hublikha does not receive
-    your browsing history or the content of pages you visit, and we have no way to know which
-    websites you analyze.
-  </p>
+      <h2>4. Retention, Deletion &amp; Legacy Migration</h2>
+      <p>
+        Saved dossiers remain strictly in your browser's local storage until you delete individual records or click <strong>Clear all saved</strong> inside the <strong>Saved</strong> manager (which clears GENESIS saved dossiers while leaving legacy v0.5.x/v0.6.0 <code>__tanaw__history</code> keys untouched for rollback safety; uninstalling the extension removes all local storage). Upgrading from Tanaw v0.5.x or v0.6.0 automatically migrates your saved history and theme preference locally into GENESIS without deleting legacy keys.
+      </p>
 
-  <h2>Processed on your device</h2>
-  <p>
-    The following is read from the page you are analyzing and processed entirely within your
-    browser. None of it is transmitted anywhere:
-  </p>
-  <ul>
-    <li>Page markup, meta tags, headings, links, images and script references</li>
-    <li>HTTP response headers and the resolved server IP address</li>
-    <li>Cookie attribute flags — <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> and expiry.
-      Tanaw may receive the relevant <code>Set-Cookie</code> response header long enough to derive
-      these flags. <strong>Cookie values are discarded immediately and are never retained, saved
-      or exported.</strong></li>
-    <li>Page performance timings, such as load and rendering measurements</li>
-    <li>The names of JavaScript global variables, used to identify frameworks and libraries</li>
-  </ul>
-
-  <h2>Stored on your device</h2>
-  <p>
-    Your settings, and any scan you explicitly choose to save, are kept in your browser's local
-    extension storage. They are not synchronized across devices and are not transmitted to us.
-    Removing the extension deletes all of it.
-  </p>
-
-  <h2>Remote-domain checks</h2>
-  <p>
-    When you type a domain into Tanaw and explicitly run a remote-domain check, your browser
-    sends requests directly to that target domain. The target can receive ordinary connection
-    metadata, such as your IP address and request headers, just as it would from a normal direct
-    web request. Hublikha does not proxy or receive this traffic.
-  </p>
-
-  <h2>Optional lookups that leave your device</h2>
-  <p>
-    Some information cannot be obtained inside a browser at all. A browser provides no DNS
-    resolver, no access to domain registration records, and no way to read the SSL certificate
-    of the page you are viewing. Retrieving those requires querying external services.
-  </p>
-
-  <div class="callout">
-    <strong>These lookups are disabled by default</strong>
-    You must switch them on yourself. The extension names every service before it makes the
-    first request, and the panel header shows whether they are active.
-  </div>
-
-  <p>When you enable them, <strong>only the domain name and IP address</strong> of the site
-     you are analyzing are sent to:</p>
-
-  <table>
-    <thead><tr><th>Service</th><th>Used for</th></tr></thead>
-    <tbody>
-      <tr><td>Cloudflare DNS, Google Public DNS</td><td>DNS records</td></tr>
-      <tr><td>rdap.org</td><td>Domain registration and expiry</td></tr>
-      <tr><td>RIPEstat, ipinfo.io</td><td>IP address ownership and network operator</td></tr>
-      <tr><td>crt.sh, SSLMate CertSpotter</td><td>Public certificate transparency logs</td></tr>
-    </tbody>
-  </table>
-
-  <p>
-    Page content is never sent to these services. Each operates under its own privacy policy.
-    You can turn these lookups off at any time in the extension's settings, and the rest of
-    Tanaw continues to work offline.
-  </p>
-
-  <h2>Chrome Web Store Limited Use</h2>
-  <p>
-    The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.
-  </p>
-
-  <h2>Data we sell or share</h2>
-  <p>
-    None. We do not sell or transfer user data to third parties. We do not use user data for
-    any purpose unrelated to the extension's single purpose, and we do not use it to determine
-    creditworthiness or for lending purposes.
-  </p>
-
-  <h2>Children</h2>
-  <p>Tanaw is a professional developer and technical support tool. It is not directed at children.</p>
-
-  <h2>Changes to this policy</h2>
-  <p>
-    Material changes will be published on this page with an updated date. If a future version
-    of Tanaw changes how data is handled, this policy will be updated before that version ships.
-  </p>
-
-  <h2>Contact</h2>
-  <p>
-    Questions about this policy: <a href="mailto:hublikha@gmail.com">hublikha@gmail.com</a><br>
-    Hublikha — <a href="./">Tanaw home &amp; support</a>
-  </p>
-
-  <footer>
-    © 2026 Hublikha. Tanaw is a website diagnostics extension for Chromium browsers.
-  </footer>
-
-</main>
+      <h2>5. Contact &amp; Support</h2>
+      <p>
+        Questions, privacy inquiries, or vulnerability disclosures may be directed to HUB Likha at
+        <a href="mailto:support@hublikha.com">support@hublikha.com</a>.
+      </p>
+    </article>
+  </main>
 </body>
 </html>
